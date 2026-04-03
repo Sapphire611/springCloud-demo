@@ -1,0 +1,9 @@
+com\demo\ssm\mapper\OrderMapper.class
+com\demo\ssm\service\OrderService.class
+com\demo\ssm\feign\UserFeignClientFallback.class
+com\demo\ssm\entity\Order.class
+com\demo\ssm\controller\OrderController.class
+com\demo\ssm\SsmOrderServiceApplication.class
+com\demo\ssm\service\impl\OrderServiceImpl.class
+com\demo\ssm\vo\OrderVO.class
+com\demo\ssm\feign\UserFeignClient.class

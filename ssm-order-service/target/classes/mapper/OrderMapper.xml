@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+    MyBatis Mapper XML 文件
+    namespace 必须对应 Mapper 接口的全限定名
+-->
+<mapper namespace="com.demo.ssm.mapper.OrderMapper">
+
+    <!--
+        结果映射（ResultMap）
+        将数据库字段映射到 Java 对象属性
+        由于开启了驼峰命名映射（map-underscore-to-camel-case），
+        order_no 会自动映射为 orderNo，所以这里可以简化
+    -->
+    <resultMap id="BaseResultMap" type="com.demo.ssm.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="amount" property="amount"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <!--
+        查询所有订单
+        id 对应 Mapper 接口的方法名
+        resultMap 指定结果映射
+    -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT id, order_no, user_id, amount, status, create_time
+        FROM t_order
+        ORDER BY create_time DESC
+    </select>
+
+    <!--
+        根据ID查询订单
+        #{id} 是预编译参数，防止 SQL 注入
+    -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT id, order_no, user_id, amount, status, create_time
+        FROM t_order
+        WHERE id = #{id}
+    </select>
+
+    <!--
+        根据用户ID查询订单列表
+    -->
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT id, order_no, user_id, amount, status, create_time
+        FROM t_order
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!--
+        插入订单
+        useGeneratedKeys="true": 使用数据库自增主键
+        keyProperty="id": 将生成的主键值回填到 order.id
+    -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_order (order_no, user_id, amount, status, create_time)
+        VALUES (#{orderNo}, #{userId}, #{amount}, #{status}, #{createTime})
+    </insert>
+
+    <!--
+        更新订单状态
+    -->
+    <update id="updateStatus">
+        UPDATE t_order
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!--
+        删除订单
+    -->
+    <delete id="deleteById">
+        DELETE FROM t_order WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,37 @@
+# SSH 用户服务配置
+server:
+  port: 8081  # 服务端口
+
+spring:
+  application:
+    name: ssh-user-service  # 服务名（注册到Nacos的名称）
+
+  # Nacos 注册中心配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848  # Nacos 地址
+        username: nacos
+        password: nacos
+        namespace: ''  # public 命名空间用空字符串，写 "public" 会被当成自定义命名空间ID
+        group: DEFAULT_GROUP  # 分组
+
+  # 数据源配置 (HikariCP)
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://127.0.0.1:5432/postgres
+    username: root
+    password: "123456"
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+
+# Struts2 配置
+struts:
+  devMode: true  # 开发模式
+  i18n:
+    encoding: UTF-8

@@ -1,0 +1,9 @@
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\entity\Order.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\controller\OrderController.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\service\impl\OrderServiceImpl.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\feign\UserFeignClient.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\SsmOrderServiceApplication.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\mapper\OrderMapper.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\service\OrderService.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\vo\OrderVO.java
+C:\Users\liuliyi\code\springCloud-demo\ssm-order-service\src\main\java\com\demo\ssm\feign\UserFeignClientFallback.java

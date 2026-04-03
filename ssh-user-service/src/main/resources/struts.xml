@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+    <!-- 开发模式 -->
+    <constant name="struts.devMode" value="true"/>
+
+    <!-- 编码设置 -->
+    <constant name="struts.i18n.encoding" value="UTF-8"/>
+
+    <!-- 启用动态方法调用 -->
+    <constant name="struts.enable.DynamicMethodInvocation" value="true"/>
+
+    <!-- 使用Spring管理Action -->
+    <constant name="struts.objectFactory" value="spring"/>
+
+    <!-- 用户模块 -->
+    <package name="user" extends="json-default" namespace="/user">
+        <!--
+            动态方法调用示例：
+            /user/list  -> userAction.list()
+            /user/create -> userAction.create()
+            /user/update -> userAction.update()
+            /user/delete -> userAction.delete()
+        -->
+        <action name="*" class="userAction" method="{1}">
+            <!-- 返回JSON格式 -->
+            <result type="json">
+                <param name="root">result</param>
+                <param name="contentType">application/json</param>
+                <param name="encoding">UTF-8</param>
+            </result>
+        </action>
+    </package>
+</struts>

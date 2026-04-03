@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/tx
+           http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- 扫描组件：Service、DAO、Action -->
+    <context:component-scan base-package="com.demo.ssh"/>
+
+    <!--
+        注意：DataSource 由 Spring Boot 自动配置（application.yml）
+        这里只需要配置 Hibernate SessionFactory 和事务管理器
+    -->
+
+    <!-- Hibernate SessionFactory 配置 -->
+    <bean id="sessionFactory"
+          class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
+        <!-- 注入 Spring Boot 自动配置的 DataSource -->
+        <property name="dataSource" ref="dataSource"/>
+
+        <!-- 扫描实体类包 -->
+        <property name="packagesToScan" value="com.demo.ssh.entity"/>
+
+        <!-- Hibernate 属性 -->
+        <property name="hibernateProperties">
+            <props>
+                <!-- PostgreSQL 方言 -->
+                <prop key="hibernate.dialect">
+                    org.hibernate.dialect.PostgreSQLDialect
+                </prop>
+                <!-- 打印SQL -->
+                <prop key="hibernate.show_sql">true</prop>
+                <!-- 格式化SQL -->
+                <prop key="hibernate.format_sql">true</prop>
+                <!-- 不自动建表（使用init.sql） -->
+                <prop key="hibernate.hbm2ddl.auto">none</prop>
+                <!-- 当前Session绑定到线程 -->
+                <prop key="hibernate.current_session_context_class">
+                    org.springframework.orm.hibernate5.SpringSessionContext
+                </prop>
+            </props>
+        </property>
+    </bean>
+
+    <!-- Hibernate 事务管理器 -->
+    <bean id="transactionManager"
+          class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <!-- 启用注解驱动的事务管理 -->
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+
+</beans>

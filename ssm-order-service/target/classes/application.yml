@@ -1,0 +1,58 @@
+# SSM 订单服务配置
+server:
+  port: 8082  # 服务端口
+
+spring:
+  application:
+    name: ssm-order-service  # 服务名（注册到Nacos）
+
+  # Nacos 注册中心配置
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: nacos
+        namespace: public
+        group: DEFAULT_GROUP
+
+  # 数据源配置
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://127.0.0.1:5432/postgres
+    username: root
+    password: "123456"
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+# MyBatis 配置
+mybatis:
+  # Mapper XML 文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类包路径（开启别名）
+  type-aliases-package: com.demo.ssm.entity
+  configuration:
+    # 开启驼峰命名映射（order_no -> orderNo）
+    map-underscore-to-camel-case: true
+    # 打印 SQL
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# OpenFeign 配置
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000   # 连接超时 5秒
+        readTimeout: 10000     # 读取超时 10秒
+  circuitbreaker:
+    enabled: false  # 暂时不启用熔断，简化演示
+
+# 日志配置
+logging:
+  level:
+    com.demo.ssm: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
